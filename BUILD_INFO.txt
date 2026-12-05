@@ -1,0 +1,6 @@
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
+commit: 8a9b7d66c3b9db46a2b7ef9f7d88cd55aec37ce4
+3e0fccd26971e8d9fec5149e00b2bb0d2761c285be4c84c8aa2b56e0f4c417d6  out/BUILD_INFO.txt
+2defad215d7ff52968a409cde528cdaef7918b115e276b8e3378ca7a178e4180  out/apksigner.jar
+93a091bc8677baf2e220e589bdde2049fa26044a553ce526b1881d99efd343c5  out/app-release-unsigned.apk
+0859ed6e59d3ded7519cd6e6409c0d9ce914af0e09dadc2dce7965ee2e991852  out/zipalign
