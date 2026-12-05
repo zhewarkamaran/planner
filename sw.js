@@ -1,5 +1,5 @@
 /* Planner service worker: offline app shell + update flow. Bump VERSION on every release. */
-const VERSION = '1.0.0-2';
+const VERSION = '1.0.0-3';
 const CACHE = 'planner-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',

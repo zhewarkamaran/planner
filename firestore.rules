@@ -52,8 +52,12 @@ service cloud.firestore {
     // ---------- interval data ----------
     match /iv/{id} {
       allow read: if active();
-      allow create, update: if validDay(request.resource.data)
+      allow create: if validDay(request.resource.data)
         && (isPlanner() || (isRta() && nearToday(request.resource.data.d)));
+      // demo data may never replace a real day
+      allow update: if validDay(request.resource.data)
+        && (isPlanner() || (isRta() && nearToday(request.resource.data.d)))
+        && !(request.resource.data.get('demo', false) == true && resource.data.get('demo', false) != true);
       allow delete: if isAdmin();
     }
 

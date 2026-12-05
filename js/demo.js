@@ -62,7 +62,11 @@
     if (!S.owner) { toast(t('ownerOnly'), true); return; }
     if (S.hasReal && !await confirmBox(t('loadDemo'), t('demoOverReal'))) return;
     const today = PC.todayLocal(), x = new Date(), nowMin = x.getHours() * 60 + x.getMinutes();
-    const days = buildDays(S.cfg, today, nowMin).filter(d => { const cur = S.days.get(d.q + '|' + d.d); return !cur || cur.demo; });
+    // never overwrite real data: ask the server which days hold real data, not only the local view
+    const realKeys = new Set();
+    try { const snap = await Store.col('iv').where('demo', '==', false).get(); snap.docs.forEach(s => { const x = s.data(); if (x && x.q && x.d) realKeys.add(x.q + '|' + x.d); }); } catch (e) { /* fall back to the local view */ }
+    if (realKeys.size && !S.hasReal && !await confirmBox(t('loadDemo'), t('demoOverReal'))) return;
+    const days = buildDays(S.cfg, today, nowMin).filter(d => { if (realKeys.has(d.q + '|' + d.d)) return false; const cur = S.days.get(d.q + '|' + d.d); return !cur || cur.demo; });
     const m = modal(t('loadDemo'), html`<p id="demoProg">${t('demoWriting', { i: 0, n: days.length })}</p><p class="note">${t('demoTip')}</p>`, []);
     let i = 0, failed = 0;
     for (const d of days) {
