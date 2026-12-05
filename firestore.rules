@@ -1,0 +1,89 @@
+rules_version = '2';
+// Planner — Firestore security rules (roles are enforced here, on the server)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function adminEmail() {
+      return signedIn() && request.auth.token.email == 'zhewarkamaran12@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function hasProfile() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function active() { return hasProfile() && profile().status == 'active'; }
+    function isAdmin() { return active() && profile().role == 'admin'; }
+    function isPlanner() { return active() && profile().role in ['admin', 'planner']; }
+    function isRta() { return active() && profile().role in ['admin', 'planner', 'rta']; }
+
+    // YYYY-MM-DD of a timestamp (UTC)
+    function ymd(ts) {
+      return string(ts.year()) + '-' + (ts.month() < 10 ? '0' : '') + string(ts.month())
+        + '-' + (ts.day() < 10 ? '0' : '') + string(ts.day());
+    }
+    // real-time analysts may only write the current day (±1 day for the time-zone difference)
+    function nearToday(d) {
+      return d == ymd(request.time) || d == ymd(request.time - duration.value(1, 'd'))
+        || d == ymd(request.time + duration.value(1, 'd'));
+    }
+    function validDay(data) {
+      return data.keys().hasAll(['q', 'd', 'st', 'c']) && data.q is string && data.d is string
+        && data.d.size() == 10 && data.st is number && data.c is map;
+    }
+
+    // ---------- users: self-registration (pending) and admin-managed roles ----------
+    match /users/{userId} {
+      allow get: if signedIn() && (userId == uid() || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn() && userId == uid() && (
+        (request.resource.data.status == 'pending'
+          && request.resource.data.get('role', null) == null
+          && request.resource.data.email == request.auth.token.email)
+        || (adminEmail() && request.resource.data.role == 'admin' && request.resource.data.status == 'active')
+      );
+      allow update: if isAdmin()
+        || (signedIn() && userId == uid() && adminEmail()
+            && request.resource.data.role == 'admin' && request.resource.data.status == 'active')
+        || (signedIn() && userId == uid()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'username', 'verified', 'seen']));
+      allow delete: if isAdmin() || (signedIn() && userId == uid());
+    }
+
+    // ---------- interval data ----------
+    match /iv/{id} {
+      allow read: if active();
+      allow create, update: if validDay(request.resource.data)
+        && (isPlanner() || (isRta() && nearToday(request.resource.data.d)));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- settings, headcount, import history ----------
+    match /cfg/{id} {
+      allow read: if active();
+      allow write: if isPlanner();
+    }
+    match /hc/{id} {
+      allow read: if active();
+      allow write: if isPlanner();
+    }
+    match /imp/{id} {
+      allow read: if active();
+      allow create: if isRta() && (request.resource.data.by == uid() || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // ---------- real-time notes ----------
+    match /notes/{day}/n/{nid} {
+      allow read: if active();
+      allow create: if isAdmin() || (isRta() && request.resource.data.uid == uid());
+      allow delete: if isAdmin() || (isRta() && resource.data.uid == uid());
+    }
+
+    // ---------- activity log: each person writes only their own ----------
+    match /log/{u}/d/{day} {
+      allow read: if isAdmin() || (signedIn() && u == uid());
+      allow create, update: if active() && u == uid();
+      allow create: if isAdmin() && u.matches('legacy-.*');
+    }
+  }
+}

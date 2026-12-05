@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+def twaHost = 'zhewarkamaran.github.io'
+def twaUrl = 'https://zhewarkamaran.github.io/planner/'
+
+android {
+    namespace 'io.github.zhewarkamaran.planner'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.zhewarkamaran.planner'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hostName: twaHost, defaultUrl: twaUrl]
+        resValue 'string', 'appName', 'Planner'
+        resValue 'string', 'launcherName', 'Planner'
+        resValue 'string', 'launchUrl', twaUrl
+        resValue 'string', 'assetStatements', '[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "web", "site": "https://' + twaHost + '" } }]'
+    }
+    buildTypes {
+        release { minifyEnabled false }   // signed outside CI with the private keystore
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
