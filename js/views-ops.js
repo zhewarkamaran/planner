@@ -300,8 +300,8 @@
         <h3>${kind === 'daily' ? t('intradayCalls') : t('dailyCalls')}</h3><div class="fig"><canvas id="rc1"></canvas></div>
         ${kind === 'exec' ? '' : html`<h3>${t('slAbandon')}</h3><div class="fig sm"><canvas id="rc2"></canvas></div>`}
         <h3>${kind === 'daily' ? t('byHour') : kind === 'exec' ? t('byWeek') : t('byDay')}</h3>
-        <table><thead><tr>${cols.map(c => html`<th class="${c.n ? 'n' : ''}">${c.label}</th>`)}</tr></thead><tbody>${G.map(r => html`<tr>${cols.map(c => html`<td class="${c.n ? 'n' : ''} ${c.rag ? c.rag(r) : ''}">${c.f(r)}</td>`)}</tr>`)}</tbody>
-          <tfoot><tr>${cols.map((c, i) => html`<td class="${c.n ? 'n' : ''}">${i ? c.f({ a: A }) : t('total')}</td>`)}</tr></tfoot></table>
+        <div class="tscroll"><table><thead><tr>${cols.map(c => html`<th class="${c.n ? 'n' : ''}">${c.label}</th>`)}</tr></thead><tbody>${G.map(r => html`<tr>${cols.map(c => html`<td class="${c.n ? 'n' : ''} ${c.rag ? c.rag(r) : ''}">${c.f(r)}</td>`)}</tr>`)}</tbody>
+          <tfoot><tr>${cols.map((c, i) => html`<td class="${c.n ? 'n' : ''}">${i ? c.f({ a: A }) : t('total')}</td>`)}</tr></tfoot></table></div>
         ${kind !== 'daily' ? html`<h3>${t('capacity')}</h3><table><tbody>
           <tr><td>${t('reqNetHrs')}</td><td class="n">${fmt(cap.netHrs)}</td></tr><tr><td>${t('reqGrossHrs')}</td><td class="n">${fmt(cap.grossHrs)}</td></tr>
           <tr><td>${t('reqHC')}</td><td class="n">${fmt(cap.reqHC, 1)}</td></tr><tr><td>${t('availHC')}</td><td class="n">${fmt(cap.availHC)}</td></tr>

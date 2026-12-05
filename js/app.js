@@ -175,7 +175,10 @@
       });
     } else {
       await initIdentity(null); clearTimeout(loadTimer);
-      S.users[S.me.uid] = { role: 'admin', status: 'active', username: 'training', name: t('trainingUser') };
+      const me = { role: 'admin', status: 'active', username: 'training', name: t('trainingUser'), email: 'training@example.com', verified: true, at: new Date().toISOString() };
+      S.users[S.me.uid] = me;
+      try { if (!(await Store.get('users/' + S.me.uid))) await Store.set('users/' + S.me.uid, me); } catch (e) { /* local only */ }
+      usersSub = Store.watchQuery(Store.col('users'), list => { S.users = {}; list.forEach(x => { S.users[x._id] = x; }); if (!S.users[S.me.uid]) S.users[S.me.uid] = me; dataChanged(); });
       start();
     }
   }
@@ -223,6 +226,6 @@
   setInterval(() => { if (started && currentView() === 'rtm') dataChanged(); }, 60000);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { chartDefaults(); if (started) render(true); });
 
-  window.App = { dataChanged, toggleLang, render, signOutNow, refreshVerification, canInstall, promptInstall, isIOS, standalone, gate };
+  window.App = { dataChanged, toggleLang, render, signOutNow, refreshVerification, canInstall, promptInstall, isIOS, standalone, gate, resume: () => { if (Store.mode === 'local') { gateKind = null; start(); } }, updateBar };
   boot();
 })();
