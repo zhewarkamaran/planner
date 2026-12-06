@@ -2,8 +2,8 @@
 VOICE  operations desk: calm, exact, every number earns its place
 IDEA   the WFM control room — a red command bar over a clean worksheet of numbers
 PICTURE live charts of calls vs plan and staffing vs requirement are the hero of each screen
-COLOUR Asiacell red #CD1219 for the brand bar and primary actions; ink on white; RAG as soft chips
-TYPE   Sarchia Asiacell (the company font) for both scripts, IBM Plex fallback; four sizes
+COLOUR brand red #CD1219 for the brand bar and primary actions; ink on white; RAG as soft chips
+TYPE   Sarchia (the company font) for both scripts, IBM Plex fallback; four sizes
 */
 @font-face{font-family:"Sarchia Asiacell";src:url("../fonts/Sarchia_Asiacell.ttf") format("truetype");font-display:swap;size-adjust:112%;unicode-range:U+0041-005A,U+0061-007A,U+00C0-024F,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Plex";src:url("../fonts/plex-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}

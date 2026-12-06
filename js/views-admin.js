@@ -317,7 +317,7 @@
     S.me = S.me || { uid: '', name: '', email: '' };
     const st = uiState('gate', { tab: 'in', msg: '', err: '' });
     const u = S.users[S.me.uid] || {};
-    const head = html`<div class="lg"><img src="img/logo.png" alt="Asiacell"><div><b style="font-size:22px">Planner</b><div style="font-size:12px;opacity:.9">${t('appSub')}</div></div><span style="flex:1"></span><button class="btn sm" data-act="lang" type="button" style="background:rgb(255 255 255/.15);color:#fff;border:0">${S.lang === 'ar' ? 'English' : 'العربية'}</button></div>`;
+    const head = html`<div class="lg"><img src="img/mark.png" alt="WFM"><div><b style="font-size:22px">Planner</b><div style="font-size:12px;opacity:.9">${t('appSub')}</div></div><span style="flex:1"></span><button class="btn sm" data-act="lang" type="button" style="background:rgb(255 255 255/.15);color:#fff;border:0">${S.lang === 'ar' ? 'English' : 'العربية'}</button></div>`;
     const msg = html`${st.err ? html`<div class="alert r mt">${st.err}</div>` : ''}${st.msg ? html`<div class="alert g mt">${st.msg}</div>` : ''}`;
     const install = html`<div class="tools mt" style="justify-content:center">${App.canInstall() ? html`<button class="btn sm" data-act="install" type="button">${t('installApp')}</button>` : (!App.standalone() ? html`<button class="btn sm" data-act="howInstall" type="button">${t('howInstall')}</button>` : '')}</div>`;
     let body;

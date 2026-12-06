@@ -72,7 +72,7 @@
       const cell = (text, head, fill) => new D.TableCell({ shading: head ? { fill: 'F2F2F2' } : fill ? { fill } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 }, children: [P(text, { bold: head, size: 18, after: 0 })] });
       const RAGF = { g: 'E5F4EA', y: 'FFF2CC', r: 'FDE6E7' };
       const children = [];
-      try { const res = await fetch('img/logo.png'); const buf = new Uint8Array(await res.arrayBuffer()); children.push(new D.Paragraph({ alignment: align, children: [new D.ImageRun({ data: buf, transformation: { width: 130, height: 72 } })] })); } catch (e) { /* logo optional */ }
+      try { const res = await fetch('img/mark.png'); const buf = new Uint8Array(await res.arrayBuffer()); children.push(new D.Paragraph({ alignment: align, children: [new D.ImageRun({ data: buf, transformation: { width: 130, height: 72 } })] })); } catch (e) { /* logo optional */ }
       children.push(P(spec.title, { bold: true, size: 32, color: 'CD1219', after: 60 }));
       if (spec.subtitle) children.push(P(spec.subtitle, { size: 19, color: '666666', after: 200 }));
       for (const b of spec.blocks) {

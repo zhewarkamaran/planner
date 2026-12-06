@@ -293,7 +293,7 @@
       <div class="card mb"><div class="tools">${seg('type', st.type, [['daily', t('rt.daily')], ['weekly', t('rt.weekly')], ['monthly', t('rt.monthly')], ['exec', t('rt.exec')]])}
         <label class="field"><span>${t('refDate')}</span><input type="date" data-f="d" value="${st.d}" min="${S.firstDate}" max="${S.lastDate}"></label>${queueFilters(st)}</div></div>
       <div class="sheet" id="sheet" dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}">
-        <div class="rh"><img src="img/logo.png" alt="Asiacell"><div><h2>${title}</h2><span>Planner · ${t('appSub')} · ${period} · ${scope}</span></div></div>
+        <div class="rh"><img src="img/mark.png" alt="WFM"><div><h2>${title}</h2><span>Planner · ${t('appSub')} · ${period} · ${scope}</span></div></div>
         ${S.hasDemo ? html`<p><span class="badge demo">${t('demoData')}</span></p>` : ''}
         <div class="kgrid">${kp.map(k => html`<div class="k"><div class="l">${k[0]}</div><div class="v">${k[1]}</div>${k[2] ? ragChip(k[2]) : ''}</div>`)}</div>
         <h3>${t('keyInsights')}</h3><ul class="ins">${ins.map(x => html`<li>${x}</li>`)}</ul>

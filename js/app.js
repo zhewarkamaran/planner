@@ -34,7 +34,7 @@
     const role = myRole(), name = (S.users[S.me.uid] || {}).username || S.me.name || '';
     const items = NAV.filter(n => !n.perm || n.perm());
     app().innerHTML = String(html`
-      <header class="top"><button class="ib" id="menuBtn" type="button" aria-label="${t('menu')}">☰</button><img class="logo" src="img/logo.png" alt="Asiacell"><div class="brand"><b>Planner</b><span>${t('appSub')}</span></div><span class="sp"></span>
+      <header class="top"><button class="ib" id="menuBtn" type="button" aria-label="${t('menu')}">☰</button><img class="logo" src="img/mark.png" alt="WFM"><div class="brand"><b>Planner</b><span>${t('appSub')}</span></div><span class="sp"></span>
         <span class="sync" id="sync" role="status"></span><button class="ib" id="langBtn" type="button" aria-label="${t('switchLang')}">${S.lang === 'ar' ? 'EN' : 'ع'}</button><button class="ib uchip" id="acctBtn" type="button" title="${name}">${name || t('you')} · ${t('role.' + role)}</button></header>
       ${Store.mode === 'local' ? html`<div class="alert y" style="border-radius:0;border-width:0 0 1px">${t('trainingBanner')}</div>` : ''}
       <div class="shell"><nav class="side" id="side" aria-label="${t('menu')}">
@@ -95,7 +95,7 @@
     setDir(); chartDefaults();
     if (started) { shell(); render(false); } else gateOrLoad();
   }
-  function loading(msg) { app().innerHTML = String(html`<div class="gate"><div class="box"><div class="lg"><img src="img/logo.png" alt="Asiacell"><b style="font-size:22px">Planner</b></div><h2>${t('loadingTitle')}</h2><p class="muted" id="loadMsg">${msg || t('loadingTxt')}</p></div></div>`); }
+  function loading(msg) { app().innerHTML = String(html`<div class="gate"><div class="box"><div class="lg"><img src="img/mark.png" alt="WFM"><b style="font-size:22px">Planner</b></div><h2>${t('loadingTitle')}</h2><p class="muted" id="loadMsg">${msg || t('loadingTxt')}</p></div></div>`); }
 
   /* ---------- startup & authentication ---------- */
   let gateKind = null, coreSubs = [], usersSub = null;

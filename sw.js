@@ -1,5 +1,5 @@
 /* Planner service worker: offline app shell + update flow. Bump VERSION on every release. */
-const VERSION = '1.0.0-3';
+const VERSION = '1.0.0-4';
 const CACHE = 'planner-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -7,7 +7,7 @@ const CORE = [
   'js/views-main.js', 'js/views-ops.js', 'js/views-admin.js', 'js/backup.js', 'js/app.js',
   'vendor/firebase.js', 'vendor/chart.umd.js',
   'fonts/Sarchia_Asiacell.ttf', 'fonts/plex-latin-400.woff2', 'fonts/plex-latin-600.woff2', 'fonts/plex-latin-700.woff2', 'fonts/plex-arabic-400.woff2',
-  'img/logo.png', 'img/icons/icon-192.png', 'img/icons/icon-512.png', 'img/icons/favicon-32.png', 'img/icons/apple-touch-icon.png',
+  'img/mark.png', 'img/icons/icon-192.png', 'img/icons/icon-512.png', 'img/icons/favicon-32.png', 'img/icons/apple-touch-icon.png',
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); });
 self.addEventListener('activate', e => {
